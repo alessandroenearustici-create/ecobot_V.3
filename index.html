@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoBot IA</title>
+</head>
+<body>
+
+<h2>♻️ EcoBot IA</h2>
+<input type="text" id="input" placeholder="Cosa vuoi costruire?">
+<button onclick="invia()">Invia</button>
+
+<p id="risposta"></p>
+
+<script>
+async function invia() {
+  const input = document.getElementById("input").value;
+
+  const res = await fetch("https://TUO-SERVER.onrender.com/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ messaggio: input })
+  });
+
+  const data = await res.json();
+  document.getElementById("risposta").innerText = data.risposta;
+}
+</script>
+
+</body>
+</html>
